@@ -1,0 +1,61 @@
+<UserControl x:Class="BakeryPOS.UI.Views.InicioView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="InicioView_OnLoaded" Background="{StaticResource ColorFondo}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28">
+            <TextBlock Text="Resumen de hoy" FontSize="26" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}" />
+            <UniformGrid Columns="3" Margin="0,18,0,18">
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Total vendido hoy" Foreground="#766D66" />
+                        <TextBlock Text="{Binding TotalVendidoHoy, StringFormat={}{0:C2}}" FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource ColorPrimario}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="5,0">
+                    <StackPanel>
+                        <TextBlock Text="Ventas realizadas" Foreground="#766D66" />
+                        <TextBlock Text="{Binding VentasHoy}" FontSize="28" FontWeight="Bold"
+                                   Foreground="{StaticResource ColorTexto}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Background="White" CornerRadius="12" Padding="20" Margin="10,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Insumos con stock bajo" Foreground="#766D66" />
+                        <TextBlock Text="{Binding InsumosBajoStock.Count}" FontSize="28" FontWeight="Bold"
+                                   Foreground="#A12622" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+            <Border Background="White" CornerRadius="12" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Insumos que requieren atención" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,12" />
+                    <ItemsControl ItemsSource="{Binding InsumosBajoStock}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel Margin="0,5">
+                                    <TextBlock Text="{Binding Nombre}" />
+                                    <TextBlock DockPanel.Dock="Right" Foreground="#A12622"
+                                               Text="{Binding StockActual, StringFormat=Existencia: {0:N2}}" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="No hay insumos por debajo del mínimo." Foreground="#766D66">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding InsumosBajoStock.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

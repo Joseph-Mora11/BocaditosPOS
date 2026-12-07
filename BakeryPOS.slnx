@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="BakeryPOS.Core/BakeryPOS.Core.csproj" />
+  <Project Path="BakeryPOS.Data/BakeryPOS.Data.csproj" />
+  <Project Path="BakeryPOS.UI/BakeryPOS.UI.csproj" />
+</Solution>

@@ -114,8 +114,6 @@ El acceso a la base y a los documentos es local. No se requiere Internet para el
 
 ## Capturas de pantalla
 
-Añade las imágenes en `docs/images/` para completar estos espacios:
-
 - **Inicio de sesión:** `docs/images/login.png`
 
   ![Pantalla de inicio de sesión](docs/images/login.png)

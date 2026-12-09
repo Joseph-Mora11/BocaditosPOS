@@ -64,3 +64,6 @@ publish/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+Publicacion_Bocaditos/
+.github/
